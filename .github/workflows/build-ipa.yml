@@ -1,11 +1,9 @@
 name: 构建原生 IPA（苹果原生弹窗版）
 on:
-  push:
-    branches: [ "**" ]
   workflow_dispatch:
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
-      - name: 测试运行
-        run: echo "Ubuntu runner works!"
+      - name: 测试 macOS runner
+        run: sw_vers && echo "MACOS_RUNNER_WORKS"
