@@ -1,0 +1,44 @@
+name: VirusPrank
+options:
+  bundleIdPrefix: com.prank
+  deploymentTarget:
+    iOS: "13.0"
+  groupSortPosition: top
+
+settings:
+  SWIFT_VERSION: "5.0"
+  TARGETED_DEVICE_FAMILY: "1"
+  SUPPORTED_PLATFORMS: iphoneos
+  ALWAYS_SEARCH_USER_PATHS: NO
+
+targets:
+  VirusPrank:
+    type: application
+    platform: iOS
+    deploymentTarget: "13.0"
+    sources:
+      - VirusPrank/AppDelegate.swift
+      - VirusPrank/ViewController.swift
+    resources:
+      - VirusPrank/Assets.xcassets
+      - VirusPrank/virus-bg.mp4
+      - VirusPrank/LaunchScreen.xib
+    info:
+      path: VirusPrank/Info.plist
+      properties:
+        CFBundleDisplayName: 我的世界启动器
+        CFBundleIdentifier: com.prank.viruslocker
+        CFBundleVersion: "1"
+        CFBundleShortVersionString: "1.0"
+        UILaunchStoryboardName: LaunchScreen
+        CFBundleDevelopmentRegion: en
+        UIRequiredDeviceCapabilities:
+          - arm64
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UIRequiresFullScreen: true
+        UIStatusBarPreferences:
+          UIStatusBarHidden: true
