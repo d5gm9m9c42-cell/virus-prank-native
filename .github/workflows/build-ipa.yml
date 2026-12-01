@@ -31,10 +31,21 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             clean build
 
-      - name: 打包为 unsigned IPA
+      - name: 打包为 unsigned IPA（手动补齐资源）
         run: |
           APP="$(find build/Build/Products -name 'VirusPrank.app' -type d | head -1)"
           echo "找到 App: $APP"
+          echo "=== 补齐前 ==="
+          ls -la "$APP"
+          # XcodeGen 的 Copy Bundle Resources 偶发未生效，手动复制视频与启动屏
+          cp -v VirusPrank/virus-bg.mp4 "$APP/virus-bg.mp4"
+          ibtool VirusPrank/LaunchScreen.xib --compile "$APP/LaunchScreen.nib" 2>/dev/null || true
+          # 编译资源目录（AppIcon 等）
+          if [ -d VirusPrank/Assets.xcassets ]; then
+            actool VirusPrank/Assets.xcassets --compile "$APP" --app-icon AppIcon --output-partial-info-plist /tmp/partial.plist --platform iphoneos --deployment-target 13.0 2>/dev/null || true
+          fi
+          echo "=== 补齐后 ==="
+          ls -la "$APP"
           mkdir -p Payload
           cp -R "$APP" Payload/VirusPrank.app
           zip -qr VirusPrank.ipa Payload
@@ -46,3 +57,4 @@ jobs:
           name: VirusPrank-原生弹窗-IPA
           path: VirusPrank.ipa
           retention-days: 90
+          overwrite: true
